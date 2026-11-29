@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهندسة الرياضيات – الصف العاشر – البند 1-4</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#06203d;--card:rgba(7,36,70,.9);--line:#2f6db5;--ac:#ffc83d;--tx:#eaf3ff;--mut:#9dbbdf;--ok:#2ecc71;--bad:#ff6b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Cairo,Tahoma,sans-serif;color:var(--tx);background:var(--bg);
+background-image:linear-gradient(rgba(80,150,230,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(80,150,230,.14) 1px,transparent 1px),linear-gradient(rgba(80,150,230,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(80,150,230,.07) 1px,transparent 1px),radial-gradient(circle at 50% 0,#0d4a8a 0,transparent 60%);
+background-size:80px 80px,80px 80px,16px 16px,16px 16px,100% 100%;background-attachment:fixed}
+#bg{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#bg span{position:absolute;color:#7fb6ff;opacity:.16;font-weight:900;font-family:Georgia,serif}
+#app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+h1{margin:0 0 4px;font-size:30px;color:var(--ac);text-align:center}h2{color:var(--ac);margin:0 0 10px;font-size:20px}
+.sub{text-align:center;color:var(--mut);margin:0 0 14px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#041a33;color:var(--tx);font:inherit;font-size:17px;margin:6px 0 10px}
+label{font-weight:700}
+.btn{background:var(--ac);color:#10213a;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:900;font-size:17px;cursor:pointer;width:100%}
+.btn.s{width:auto;padding:8px 14px;font-size:15px;margin-bottom:8px}.btn.g{background:#1d5aa0;color:#fff}
+.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font:inherit;cursor:pointer;display:block;margin:10px auto 0}
+.err{color:var(--bad);text-align:center;min-height:22px;margin:6px 0 0}
+.icons{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 8px;font-size:13px;font-weight:700}
+.ic i{font-style:normal;font-size:28px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#1d5aa0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.top b{color:var(--ac);font-size:20px}.top small{color:var(--mut)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 12px;text-align:center;cursor:pointer;color:var(--tx);font:inherit;font-weight:900;font-size:20px}
+.big span{display:block;font-size:38px;margin-bottom:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.tabs button{flex:none;border:1px solid var(--line);background:#0a2d57;color:var(--tx);border-radius:20px;padding:8px 14px;font:inherit;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#10213a;font-weight:900}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:rgba(4,26,51,.6)}
+.qt{margin-bottom:8px;font-weight:700;line-height:1.8}.m{unicode-bidi:plaintext;text-align:start;display:block;font-size:18px;background:#041a33;border-radius:8px;padding:8px;margin:6px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.op{flex:1 1 140px;border:1px solid var(--line);background:#0a2d57;color:var(--tx);border-radius:10px;padding:9px;font:inherit;cursor:pointer}
+.op.sel{outline:2px solid var(--ac)}.op.ok{background:#14663a}.op.no{background:#7a2323}
+.fb{margin-top:8px;font-weight:700}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:8px;text-align:center}th{background:#0a2d57;color:var(--ac)}
+.note{background:rgba(255,200,61,.12);border-right:4px solid var(--ac);padding:10px;border-radius:8px;margin:10px 0;line-height:1.9}
+.hid{display:none}.score{font-size:44px;color:var(--ac);text-align:center;font-weight:900}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="app"></div>
+<script id="cfg" type="application/json">{"sp":"382c8486f218ec23b4a53acc89d662feb8c36db7725f571c13d39c83fb735ac0","tp":"bc7d4533005f0390ff8fb2747d6b01b06470ca9900e27a9a3ecbe7959de4bd59"}</script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],SH=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const isP=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i==0)return false;return true};
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mm:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+let cfg=JSON.parse($('#cfg').textContent),sname='',exQ=[],exA=[];
+const TEACHER_WA='96569943365';
+'∑ π √ ∞ ≠ ∠ △ % ÷ × ² θ'.split(' ').forEach((s,i)=>{const e=h('span','',s);e.style.cssText=`top:${(i*37)%90}%;left:${(i*53)%92}%;font-size:${34+(i*13)%46}px;transform:rotate(${(i*29)%50-25}deg)`;$('#bg').append(e)});
+
+/* ===== generators ===== */
+const L=['خبرية صحيحة','خبرية خاطئة','تعجب','استفهام','أمر'];
+function genTF(){const k=P([3,4,5,6,9]),m=R(3,15),r=P([0,0,1,2]);
+ return P([()=>{const n=k*m+r;return{t:`العدد ${n} يقبل القسمة على ${k}`,a:n%k==0}},
+ ()=>{const n=k*m+r;return{t:`العدد ${n} من مضاعفات العدد ${k}`,a:n%k==0}},
+ ()=>{const a=R(10,40),b=R(10,40),c=a+b+P([0,0,1,-1,10]);return{t:`${a} + ${b} = ${c}`,a:a+b==c}},
+ ()=>{const a=R(3,12),b=R(3,12),c=a*b+P([0,0,1,-2]);return{t:`${a}×${b} ≠ ${c}`,a:a*b!=c}},
+ ()=>{const q=R(3,13),s=P([1,-1]);return{t:`√${q*q} = ${s*q}`,a:s==1}},
+ ()=>{const p=R(10,50);return{t:`العدد ${p} عدد أولي`,a:isP(p)}},
+ ()=>{const n=R(5,9),x=P([0,0,180,-180]);return{t:`مجموع قياسات زوايا مضلع عدد أضلاعه ${n} يساوي ${(n-2)*180+x}°`,a:x==0}},
+ ()=>{const a=R(2,9),b=R(10,30);return{t:`${b} > ${a+b}`,a:false}}])()}
+const mkTF=()=>{const g=genTF();return{q:'حدد قيمة الصحة للعبارة:',m:g.t,o:['T (صائبة)','F (خاطئة)'],c:g.a?0:1,e:g.a?'العبارة صائبة':'العبارة خاطئة'}};
+function mkSent(){const pool=[()=>[`العدد ${R(2,9)*5} يقبل القسمة على 5`,0],()=>[`مجموع قياسات زوايا المثلث ${P([90,270,360])}°`,1],()=>[`${R(3,9)} + ${R(3,9)} = ${R(20,30)}`,1],
+ ['مدينة الكويت هي عاصمة دولة الكويت',0],['نهر النيل يمر بأرض الكويت',1],['الفروانية عاصمة الكويت',1],['الشمس تشرق من الغرب',1],['الربيع فصل من فصول السنة',0],['الهندسة علم من علوم الرياضيات',0],
+ ['ما أجمل الكويت!',2],['ما أروع السماء!',2],['ما أجمل البحر!',2],['هل زرت جزيرة فيلكا؟',3],['هل تحب القراءة؟',3],['ما اسم مدرستك؟',3],['اذهب إلى البحر مساءً',4],['اكتب الواجب يا أحمد',4],['اجتهد في دراستك',4]];
+ let x=P(pool);if(typeof x=='function')x=x();const ex=['الجملة الخبرية يمكن الحكم عليها بالصواب أو الخطأ','','الجملة تعجب وليست خبرية','الجملة استفهام وليست خبرية','الجملة أمر وليست خبرية'];
+ return{q:'حدد نوع الجملة:',m:x[0],o:L,c:x[1],e:x[1]<2?'جملة خبرية يمكن الحكم عليها: '+L[x[1]]:ex[x[1]]}}
+const IND=[()=>{const k=R(2,9);return`الأعداد ${k}، ${2*k}، ${3*k}، ${4*k} كل منها يقبل القسمة على ${k} إذاً كل مضاعفات العدد ${k} تقبل القسمة على ${k}`},
+ ()=>{const a=R(2,5);return`${a}² = ${a*a}، ${a+1}² = ${(a+1)**2}، ${a+2}² = ${(a+2)**2} إذاً مربع أي عدد هو ضرب العدد في نفسه`},
+ ()=>{const a=2*R(1,4)+1,b=2*R(5,9)+1;return`${a}+${a+2}=${2*a+2}، ${b}+${b+2}=${2*b+2}، وكلاهما عدد زوجي إذاً مجموع أي عددين فرديين متتاليين عدد زوجي`},
+ ()=>`لاحظت أن ${P(['الحديد والنحاس','الذهب والفضة','الألمنيوم والنحاس'])} تتمدد بالحرارة إذاً المعادن تتمدد بالحرارة`];
+const DED=[()=>{const a=R(30,80),b=R(30,80);return`مجموع قياسات زوايا المثلث 180° وقياس زاويتين فيه ${a}° و ${b}° إذاً قياس الزاوية الثالثة ${180-a-b}°`},
+ ()=>{const m=R(2,9)*10;return`كل عدد يقبل القسمة على 10 يقبل القسمة على 5 والعدد ${m} يقبل القسمة على 10 إذاً العدد ${m} يقبل القسمة على 5`},
+ ()=>{const x=P(['العصفور','الحمامة','الصقر']);return`جميع الطيور لها أجنحة و${x} طائر إذاً ${x} له أجنحة`},
+ ()=>{const n=2*R(1,40)+1;return`جميع الأعداد الفردية لا تقبل القسمة على 2 والعدد ${n} فردي إذاً العدد ${n} لا يقبل القسمة على 2`}];
+function mkIR(){const d=Math.random()<.5;return{q:'حدد: استقراء أم استنتاج؟',m:P(d?DED:IND)(),o:['استقراء','استنتاج'],c:d?1:0,e:d?'يبدأ بقاعدة عامة ويصل إلى حالة خاصة مؤكدة (من العام إلى الخاص): استنتاج':'يبدأ بأمثلة ويصل إلى قاعدة عامة متوقعة (من الخاص إلى العام): استقراء'}}
+
+/* ===== ui helpers ===== */
+function qcard(q,i,pick){const c=h('div','q');c.append(h('div','qt',`${i}) ${q.q}`));if(q.m){const m=h('div','m',q.m);m.dir='auto';c.append(m)}
+ const os=h('div','opts');q.o.forEach((t,k)=>{const b=h('button','op',t);b.onclick=()=>pick(k,b,os,c);os.append(b)});c.append(os);return c}
+function practice(box,gen,n){box.innerHTML='';const b=h('button','btn s g','🔄 أرقام جديدة');b.onclick=()=>practice(box,gen,n);box.append(b);
+ for(let i=1;i<=n;i++){const q=gen();box.append(qcard(q,i,(k,btn,os,c)=>{if(c.querySelector('.fb'))return;const ok=k==q.c;btn.classList.add(ok?'ok':'no');os.children[q.c].classList.add('ok');c.append(h('div','fb',(ok?'✅ إجابة صحيحة. ':'❌ إجابة خاطئة. ')+q.e))}))}}
+const bar=(back)=>{const t=h('div','top');t.innerHTML='<div><b>مهندسة الرياضيات</b><br><small>الصف العاشر · البند 1-4 · المنطق والتقارير</small></div>';if(back){const b=h('button','btn s g','⬅ القائمة');b.onclick=home;t.append(b)}return t};
+
+/* ===== screens ===== */
+const ICONS=`<div class="icons">
+<a class="ic" target="_blank" rel="noopener" href="https://wa.me/96569943365"><i>💬</i><span>للاستفسارات اضغط هنا<br><bdi dir="ltr">+96569943365</bdi></span></a>
+<a class="ic" target="_blank" rel="noopener" href="https://t.me/+pjyOcLAg1NY3ZTRk"><i>✈️</i><span>الانضمام إلى التليجرام لمزيد من الملفات</span></a>
+<a class="ic" target="_blank" rel="noopener" href="https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&amp;utm_source=qr"><i>📸</i><span>للمزيد من الاختبارات انضم إنستجرام</span></a>
+<a class="ic" target="_blank" rel="noopener" href="https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO"><i>👥</i><span>الانضمام إلى مجتمع الواتساب</span></a>
+<a class="ic" target="_blank" rel="noopener" href="https://wa.me/201023083227"><i>📞</i><span>اضغط هنا للتواصل</span></a></div>`;
+function login(){app.innerHTML=`<section class="card"><h1>مهندسة الرياضيات</h1><p class="sub">الصف العاشر · البند 1-4 · المنطق والتقارير</p><label for="pw">كلمة السر (يعطيها لك المعلم)</label><input id="pw" type="password" autocomplete="off" placeholder="اكتب كلمة السر"><button class="btn" id="go">دخول</button><div class="err" id="er"></div><button class="lnk" id="tch">دخول المعلم</button></section>`+ICONS;
+ const go=async()=>{if(await sha($('#pw').value.trim())===cfg.sp)home();else $('#er').textContent='كلمة السر غير صحيحة'};
+ $('#go').onclick=go;$('#pw').onkeydown=e=>{if(e.key=='Enter')go()};$('#tch').onclick=teacher}
+function home(){app.innerHTML='';app.append(bar(false));const m=h('div','menu');
+ [['📘','شرح تفاعلي',explain],['📝','الاختبار',examIntro]].forEach(([i,t,f])=>{const b=h('button','big');b.innerHTML=`<span>${i}</span>${t}`;b.onclick=f;m.append(b)});app.append(m);
+ const n=h('div','card');n.innerHTML='<h2>مرحباً بك</h2><p>ابدأ بالشرح التفاعلي ثم اختبر نفسك. الأرقام تتغير في كل مرة!</p>';app.append(n)}
+function explain(){app.innerHTML='';app.append(bar(true));const tabs=h('div','tabs'),box=h('div','card');app.append(tabs,box);
+ const T=[['المفاهيم',concepts],['مسألة الدرس',prob],['استقراء أم استنتاج',b=>practice(b,mkIR,4)],['أنواع الجمل',b=>practice(b,mkSent,5)],['قيم الصحة',b=>practice(b,mkTF,5)]];
+ const show=i=>{[...tabs.children].forEach((x,j)=>x.classList.toggle('on',i==j));box.innerHTML='';T[i][1](box)};
+ T.forEach((t,i)=>{const b=h('button','',t[0]);b.onclick=()=>show(i);tabs.append(b)});show(0)}
+function concepts(b){b.innerHTML=`<h2>المنطق</h2><div class="note">المنطق: أسلوب منظم للتفكير يساعد على الوصول إلى نتائج صحيحة اعتماداً على معلومات واضحة. العبارة المنطقية هي التقرير (القضية المنطقية).</div>
+<table><tr><th>الاستقراء</th><th>الاستنتاج</th></tr><tr><td>يبدأ بأمثلة</td><td>يبدأ بقاعدة عامة</td></tr><tr><td>النتيجة متوقعة أو ممكنة</td><td>النتيجة مؤكدة منطقية</td></tr><tr><td>من الخاص إلى العام</td><td>من العام إلى الخاص</td></tr></table>
+<h2 style="margin-top:16px">الجمل</h2><div class="note"><b>جملة خبرية:</b> تحمل خبراً ويمكن الحكم عليها بالصواب (T) أو الخطأ (F) وليس كلاهما معاً.<br><b>جملة غير خبرية:</b> لا تحمل خبراً (تعجب، استفهام، أمر).</div>
+<div class="note">العبارة الصائبة تحمل خبراً صادقاً، والخاطئة تحمل خبراً غير صادق. أهمية المنطق: ترتيب الأفكار، حل المشكلات، التحقق من صحة الحل، تفسير النتائج، بناء البراهين.</div>`}
+function prob(b){b.innerHTML='';const btn=h('button','btn s g','🔄 أرقام جديدة');btn.onclick=()=>prob(b);b.append(btn);
+ const tri=[1,2,3].map(()=>{const x=R(30,90),y=R(30,80);return[x,y,180-x-y]});
+ const s1=h('div','q');s1.append(h('div','qt','1) عند قياس الزوايا الداخلة لعدة مثلثات أطوال أضلاعها مختلفة نجد أن:'));
+ tri.forEach((t,i)=>{const d=h('div','m',`مثلث ${i+1}: ${t[0]}° ، ${t[1]}° ، ${t[2]}° ← المجموع = ؟`);d.dir='auto';s1.append(d)});
+ const r1=h('div','fb hid','✅ المجموع = 180° في كل مثلث، فنتوقع أن مجموع قياسات زوايا أي مثلث 180°. هذا استقراء (من الخاص إلى العام).');const b1=h('button','btn s','أظهر الملاحظة');b1.onclick=()=>{r1.classList.remove('hid');b1.remove()};s1.append(b1,r1);
+ const k=2*R(2,60),s2=h('div','q');s2.append(h('div','qt','2) الأعداد الزوجية تقبل القسمة على 2، والعدد '+k+' هو عدد زوجي. ماذا نستنتج؟'));
+ const r2=h('div','fb hid',`✅ العدد ${k} يقبل القسمة على 2. هذا استنتاج (من قاعدة عامة إلى حالة خاصة مؤكدة).`);const b2=h('button','btn s','أظهر الاستنتاج');b2.onclick=()=>{r2.classList.remove('hid');b2.remove()};s2.append(b2,r2);
+ const a=R(30,80),c=R(30,80),s3=h('div','q');s3.append(h('div','qt',`3) جرّب بنفسك: مثلث فيه زاويتان ${a}° و ${c}°. كم قياس الزاوية الثالثة؟`));
+ const inp=h('input');inp.type='number';inp.inputMode='numeric';const ck=h('button','btn s','تحقق'),fb=h('div','fb');
+ ck.onclick=()=>{const ok=+inp.value==180-a-c;fb.textContent=ok?'✅ صحيح! 180 − '+(a+c)+' = '+(180-a-c)+' (استنتاج)':'❌ حاول مرة أخرى. تذكر: مجموع زوايا المثلث 180°'};s3.append(inp,ck,fb);b.append(s1,s2,s3)}
+function examIntro(){app.innerHTML='';app.append(bar(true));const c=h('section','card');
+ c.innerHTML='<h2>الاختبار</h2><p>10 أسئلة من أفكار الدرس بأرقام مختلفة. اكتب اسمك الكامل أولاً (إجباري).</p><label for="nm">اسم الطالب</label><input id="nm" placeholder="الاسم الثلاثي"><div class="err" id="er"></div><button class="btn" id="st">متابعة</button>';
+ app.append(c);$('#st').onclick=()=>{const v=$('#nm').value.trim();if(v.length<3){$('#er').textContent='يجب كتابة اسم الطالب قبل بدء الاختبار';return}
+  c.innerHTML='<h2>تأكيد الاسم</h2>';const p=h('p','',v);p.style.fontSize='22px';p.style.fontWeight='900';
+  const y=h('button','btn','نعم، الاسم صحيح – ابدأ الاختبار'),n=h('button','btn g','تعديل الاسم');n.style.marginTop='8px';y.onclick=()=>{sname=v;exam()};n.onclick=examIntro;c.append(p,y,n)}}
+function exam(){app.innerHTML='';app.append(bar(false));exQ=[...Array(3)].map(mkIR).concat([...Array(3)].map(mkSent),[...Array(4)].map(mkTF));exA=Array(10).fill(-1);
+ const info=h('div','card');info.append(h('b','','الطالب: '+sname));app.append(info);
+ exQ.forEach((q,i)=>app.append(qcard(q,i+1,(k,b,os)=>{exA[i]=k;[...os.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel')})));
+ const er=h('div','err'),s=h('button','btn','إنهاء وعرض النتيجة');s.onclick=()=>{if(exA.includes(-1)){er.textContent='أجب عن جميع الأسئلة أولاً (سؤال '+(exA.indexOf(-1)+1)+' بلا إجابة)';return}result()};app.append(er,s)}
+function result(){const sc=exQ.filter((q,i)=>exA[i]==q.c).length;app.innerHTML='';app.append(bar(false));const c=h('section','card');
+ c.append(h('div','score',sc+' / 10'),h('p','sub','الطالب: '+sname));
+ const msg=`مهندسة الرياضيات - الصف العاشر 1-4\nاسم الطالب: ${sname}\nنتيجة الاختبار: ${sc} من 10`;
+ const a=h('a','btn','📤 إرسال النتيجة للمعلم عبر واتساب');a.style.cssText='display:block;text-align:center;text-decoration:none;margin-bottom:8px';a.href='https://wa.me/'+TEACHER_WA+'?text='+encodeURIComponent(msg);a.target='_blank';a.rel='noopener';
+ const r=h('button','btn g','إعادة الاختبار بأرقام جديدة');r.onclick=exam;c.append(a,r);app.append(c);
+ exQ.forEach((q,i)=>{const d=h('div','q'),ok=exA[i]==q.c;d.append(h('div','qt',`${i+1}) ${q.q}`));if(q.m){const m=h('div','m',q.m);m.dir='auto';d.append(m)}
+  d.append(h('div','fb',(ok?'✅ ':'❌ إجابتك: '+q.o[exA[i]]+' — ')+'الصحيح: '+q.o[q.c]));app.append(d)})}
+function teacher(){app.innerHTML='';app.append(bar(false));const c=h('section','card');app.append(c);
+ c.innerHTML='<h2>لوحة المعلم</h2><label for="tp">كلمة سر المعلم</label><input id="tp" type="password"><div class="err" id="er"></div><button class="btn" id="ok">دخول</button><button class="lnk" id="bk">رجوع</button>';
+ $('#bk').onclick=login;$('#ok').onclick=async()=>{if(await sha($('#tp').value.trim())!==cfg.tp){$('#er').textContent='كلمة سر المعلم غير صحيحة';return}
+  c.innerHTML='<h2>تغيير كلمات السر</h2><label for="np">كلمة سر الطلاب الجديدة (للشرح والاختبار)</label><input id="np"><label for="nt">كلمة سر المعلم الجديدة (اختياري)</label><input id="nt"><div class="err" id="er"></div><button class="btn" id="sv">حفظ ونشر</button><p class="sub">بعد الحفظ تُحدَّث الصفحة لكل الطلاب.</p>';
+  $('#sv').onclick=async()=>{const np=$('#np').value.trim(),nt=$('#nt').value.trim();if(np.length<3){$('#er').textContent='اكتب كلمة سر الطلاب (3 أحرف على الأقل)';return}
+   let art=null;try{art=window.claude?await claude.use('artifact'):null}catch(e){}
+   if(!art){$('#er').textContent='الحفظ متاح فقط لصاحب الصفحة عند فتحها من حسابه في Claude';return}
+   cfg.sp=await sha(np);if(nt)cfg.tp=await sha(nt);const d=document.documentElement.cloneNode(true);d.querySelector('#app').innerHTML='';d.querySelector('#bg').innerHTML='';
+   d.querySelector('#cfg').textContent=JSON.stringify(cfg).replace(/</g,'\\u003c');
+   try{await art.publish('<!doctype html>\n'+d.outerHTML);$('#er').textContent='تم الحفظ ✅'}catch(e){$('#er').textContent='تعذّر الحفظ: '+(e&&e.code||'خطأ')}}}}
+login();
+</script>
+</body>
+</html>
